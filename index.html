@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buen Precio CO</title>
-<meta name="description" content="Buenos precios en Colombia, con los enlaces de afiliado declarados.">
+<meta name="description" content="Ofertas de Colombia comparadas con Alkosto, Éxito y Falabella antes de publicarlas. Si no es más barato, no lo publicamos.">
 <meta property="og:title" content="Buen Precio CO">
-<meta property="og:description" content="Buenos precios en Colombia, con los enlaces de afiliado declarados.">
+<meta property="og:description" content="Ofertas de Colombia comparadas con Alkosto, Éxito y Falabella antes de publicarlas.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%23DC2626'/><path d='M62 22 L98 22 L98 58 L56 100 L20 64 Z' fill='%23FFF8E7'/><circle cx='86' cy='34' r='6.5' fill='%23DC2626'/><circle cx='46' cy='58' r='10' fill='%23111'/><circle cx='49' cy='55' r='3' fill='white'/><circle cx='68' cy='58' r='10' fill='%23111'/><circle cx='71' cy='55' r='3' fill='white'/><path d='M46 76 q11 11 22 0' fill='none' stroke='%23111' stroke-width='5' stroke-linecap='round'/></svg>">
 <style>
@@ -82,6 +82,24 @@
     background:#DC2626; color:#fff; font-size:12px; font-weight:700;
     padding:2px 8px; border-radius:999px;
   }
+  /* El cotejo con la competencia. Es lo único que separa esto de una cuenta que
+     reenvía links: antes de publicar se mira el precio de calle, y si no gana, no
+     se publica. Decirlo es la mitad del valor; callarlo lo desperdicia. */
+  .oferta .cotejo{
+    display:block; margin-top:7px; font-size:12px; color:var(--tenue);
+    border-top:1px dashed var(--borde); padding-top:7px;
+  }
+  .oferta .cotejo b{color:var(--texto); font-weight:600}
+  .ofertas .lista{display:grid; gap:12px}
+  .ofertas .comparado{
+    margin:0 0 14px; font-size:13px; color:var(--tenue);
+    border-left:3px solid var(--acento); padding:2px 0 2px 12px;
+  }
+  .ofertas .comparado b{color:var(--texto)}
+  .oferta .fecha{
+    margin-left:auto; font-size:11px; color:var(--tenue);
+  }
+  .oferta .precios{position:relative}
   footer{margin:36px 0 0; text-align:center; color:var(--tenue); font-size:13px}
   footer a{color:var(--tenue)}
 </style>
@@ -99,7 +117,7 @@
     </svg>
     <h1>Buen Precio CO</h1>
     <p class="handle">@buenprecioco</p>
-    <p class="lema"><strong>Damos papaya con el precio.</strong> Revisamos las mejores ofertas de Colombia por ti.</p>
+    <p class="lema"><strong>Damos papaya con el precio.</strong> Comparamos cada oferta con Alkosto, Éxito y Falabella antes de publicarla.</p>
   </div>
 
   <p class="aviso">
@@ -110,7 +128,14 @@
   </p>
 
   <section class="ofertas">
-    <h2>Oferta de hoy</h2>
+    <h2>Ofertas verificadas</h2>
+    <p class="comparado">
+      Antes de publicar cada oferta <b>comparamos el precio con Alkosto, Éxito,
+      Falabella y Ktronix</b>. Si no sale más barato aquí, no lo publicamos. Debajo de
+      cada una está lo que encontramos.
+    </p>
+    <div class="lista">
+
     <a class="oferta" href="https://meli.la/1xnD2vU" target="_blank" rel="noopener sponsored">
       <img src="https://http2.mlstatic.com/D_NQ_NP_2X_609134-MLA105000034681_012026-F.webp"
            alt="Xiaomi Redmi Note 15 Pro 5G de 256 GB" loading="lazy">
@@ -121,8 +146,31 @@
           <span class="ahora">$1.099.900</span>
           <span class="rebaja">-38%</span>
         </span>
+        <span class="cotejo">
+          Lo vimos en <b>Falabella a $1.499.900</b> y en <b>Alkosto a $1.699.050</b>.
+          Aquí ahorras $400.000 frente al más barato. · 12 dic
+        </span>
       </span>
     </a>
+
+    <a class="oferta" href="https://meli.la/2Q9T8vT" target="_blank" rel="noopener sponsored">
+      <img src="https://http2.mlstatic.com/D_NQ_NP_2X_637959-MLA116863159797_082026-F.webp"
+           alt="Combo Hisense 65&quot; Hi-QLED 4K + Barra de Sonido HS1000" loading="lazy">
+      <span>
+        <span class="titulo">Combo Hisense 65" Hi-QLED 4K + Barra de Sonido HS1000</span>
+        <span class="precios">
+          <span class="antes">$4.649.900</span>
+          <span class="ahora">$1.999.900</span>
+          <span class="rebaja">-56%</span>
+        </span>
+        <span class="cotejo">
+          El televisor <b>solo</b>, sin barra, cuesta <b>$1.999.900 en Falabella</b> y
+          <b>$2.049.900 en Éxito</b>. Por el mismo precio aquí entra la barra de sonido. · 12 dic
+        </span>
+      </span>
+    </a>
+
+    </div>
   </section>
 
   <ul>
