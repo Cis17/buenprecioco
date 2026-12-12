@@ -261,5 +261,32 @@
     <p><a href="./privacidad.html">Privacidad y divulgación</a></p>
   </footer>
 </main>
+
+<script>
+/* De qué canal vino quien está leyendo esto.
+
+   Instagram, TikTok y YouTube no admiten enlaces en la publicación: los tres dicen «el
+   link está en la bio» y la bio trae aquí. Hasta el 12-dic-2026 el enlace de compra
+   llevaba siempre la etiqueta `instagram`, así que las ventas de los tres canales caían
+   en el mismo saco y era imposible saber cuál vende. El proyecto entero existe para
+   medir el EPC por canal, de modo que eso no era un detalle: era el agujero en medio de
+   la medición.
+
+   Cada bio trae su propio `?c=`, y aquí se cambia el enlace de compra por el que lleva
+   la etiqueta de ese canal. Sin parámetro —alguien que llegó por Google o escribió la
+   dirección— se queda el de por defecto, que es el que ya está en el HTML.
+
+   Una oferta vieja, publicada antes de que existieran las etiquetas `youtube` y
+   `tiktok`, no tiene `data-yt` ni `data-tt`: entonces no se toca su enlace. Degradar en
+   silencio es correcto aquí; romper el enlace de compra por querer medirlo, no. */
+(function () {
+  var canal = new URLSearchParams(location.search).get("c");
+  var atributo = { yt: "yt", tt: "tt", ig: null }[canal];
+  if (!atributo) return;
+  document.querySelectorAll("a.oferta[data-" + atributo + "]").forEach(function (a) {
+    a.href = a.getAttribute("data-" + atributo);
+  });
+})();
+</script>
 </body>
 </html>
