@@ -100,6 +100,21 @@
     margin-left:auto; font-size:11px; color:var(--tenue);
   }
   .oferta .precios{position:relative}
+  /* Las comparaciones. Van aparte y no dentro de la tarjeta porque la tarjeta YA es
+     un <a>, y un enlace dentro de otro enlace es HTML inválido. */
+  .comparaciones{margin:30px 0 0}
+  .comparaciones h2{
+    margin:0 0 12px; font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--tenue); font-weight:600;
+  }
+  .comparaciones ul{margin:0; display:grid; gap:8px}
+  .comparaciones a{
+    display:block; text-decoration:none; color:inherit; font-size:14px;
+    background:var(--tarjeta); border:1px solid var(--borde); border-radius:12px;
+    padding:12px 14px; transition:border-color .15s;
+  }
+  .comparaciones a:hover{border-color:var(--acento)}
+  .comparaciones .donde{display:block; color:var(--tenue); font-size:12.5px; margin-top:3px}
   footer{margin:36px 0 0; text-align:center; color:var(--tenue); font-size:13px}
   footer a{color:var(--tenue)}
 </style>
@@ -205,6 +220,18 @@
       </a>
     </li>
   </ul>
+
+  <section class="comparaciones">
+    <h2>Comparaciones de precio</h2>
+    <ul>
+      <li>
+        <a href="./ofertas/xiaomi-redmi-note-15-pro-5g-256gb.html">
+          Xiaomi Redmi Note 15 Pro 5G 256 GB: ¿dónde está más barato?
+          <span class="donde">Mercado Libre $1.099.900 · Falabella $1.499.900 · Alkosto $1.699.050</span>
+        </a>
+      </li>
+    </ul>
+  </section>
 
   <footer>
     <p><a href="./privacidad.html">Privacidad y divulgación</a></p>
