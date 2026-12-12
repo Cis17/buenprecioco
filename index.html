@@ -55,6 +55,33 @@
     margin-left:auto; flex:none; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
     color:var(--tenue); border:1px solid var(--borde); border-radius:999px; padding:4px 9px;
   }
+  /* Las ofertas. Existen porque el «link en la bio» de YouTube, TikTok e Instagram
+     llega aquí: sin esto, esas tres redes mandan a la gente a un callejón sin salida.
+     Descubierto el 11-dic-2026, con el Short ya publicado diciéndolo. */
+  .ofertas{margin:34px 0 0}
+  .ofertas h2{
+    margin:0 0 14px; font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--tenue); font-weight:600;
+  }
+  a.oferta{
+    display:grid; grid-template-columns:96px 1fr; gap:16px; align-items:center;
+    text-decoration:none; color:inherit; background:var(--tarjeta);
+    border:1px solid var(--borde); border-radius:16px; padding:14px;
+    transition:border-color .15s, transform .15s;
+  }
+  a.oferta:hover{border-color:var(--acento); transform:translateY(-1px)}
+  .oferta img{
+    width:96px; height:96px; object-fit:contain; border-radius:12px;
+    background:#FFF8E7; display:block;
+  }
+  .oferta .titulo{font-weight:600; font-size:15px; line-height:1.3}
+  .oferta .precios{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:6px}
+  .oferta .antes{color:var(--tenue); text-decoration:line-through; font-size:13px}
+  .oferta .ahora{font-size:20px; font-weight:700; letter-spacing:-.02em}
+  .oferta .rebaja{
+    background:#DC2626; color:#fff; font-size:12px; font-weight:700;
+    padding:2px 8px; border-radius:999px;
+  }
   footer{margin:36px 0 0; text-align:center; color:var(--tenue); font-size:13px}
   footer a{color:var(--tenue)}
 </style>
@@ -81,6 +108,22 @@
     <em>sin que a ti te cueste más</em>. No recibo pago por escribir bien de nada.
     <a href="./privacidad.html">Cómo funciona y qué datos se recogen</a>.
   </p>
+
+  <section class="ofertas">
+    <h2>Oferta de hoy</h2>
+    <a class="oferta" href="https://meli.la/1jtiP3F" target="_blank" rel="noopener sponsored">
+      <img src="https://http2.mlstatic.com/D_NQ_NP_2X_778179-MLA109686036414_042026-F.webp"
+           alt="Patineta eléctrica HONEYWHALE M2 Pro 500W" loading="lazy">
+      <span>
+        <span class="titulo">Patineta eléctrica HONEYWHALE M2 Pro 500W</span>
+        <span class="precios">
+          <span class="antes">$1.665.000</span>
+          <span class="ahora">$892.485</span>
+          <span class="rebaja">-46%</span>
+        </span>
+      </span>
+    </a>
+  </section>
 
   <ul>
     <li>
