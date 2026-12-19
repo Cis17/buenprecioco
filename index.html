@@ -504,12 +504,23 @@
    la etiqueta de ese canal. Sin parámetro —alguien que llegó por Google o escribió la
    dirección— se queda el de por defecto, que es el que ya está en el HTML.
 
+   Desde el 19-dic-2026 ese enlace por defecto lleva la etiqueta `portal`, no
+   `instagram`. Antes, como las tres bios todavía no traen su `?c=`, todo el que llegaba
+   sin parámetro —desde Google, desde una página de comparación, desde la descripción de
+   un Short— hacía clic en un enlace etiquetado `instagram`, y el panel de afiliados
+   acabó con 30 clics atribuidos a una cuenta de 6 seguidores que ni siquiera tiene
+   enlace pulsable en la bio. `portal` significa «llegó aquí sin que sepamos por dónde»,
+   que es exactamente lo que se sabe de esa visita, e `instagram` vuelve a medir solo
+   Instagram. Por eso `ig` ya no se queda en el `href`: ahora tiene su propio `data-ig`.
+
    Una oferta vieja, publicada antes de que existieran las etiquetas `youtube` y
-   `tiktok`, no tiene `data-yt` ni `data-tt`: entonces no se toca su enlace. Degradar en
+   `tiktok` —o antes de `portal`, cuyo `href` sigue siendo el de `instagram` y por eso no
+   lleva `data-ig`—, no tiene el atributo que le tocaría: entonces no se toca su enlace y
+   se queda como estaba, que para esas tarjetas es la atribución correcta. Degradar en
    silencio es correcto aquí; romper el enlace de compra por querer medirlo, no. */
 (function () {
   var canal = new URLSearchParams(location.search).get("c");
-  var atributo = { yt: "yt", tt: "tt", ig: null }[canal];
+  var atributo = { ig: "ig", yt: "yt", tt: "tt" }[canal];
   if (!atributo) return;
   document.querySelectorAll("a.oferta[data-" + atributo + "]").forEach(function (a) {
     a.href = a.getAttribute("data-" + atributo);
